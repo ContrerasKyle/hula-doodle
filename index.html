@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFBF3">
+  <title>Hula Doodle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true">✳</div>
+      <p class="eyebrow">A little drawing, a little magic</p>
+      <h1>Hula Doodle</h1>
+      <p class="intro">Draw it your way. Let the AI take a guess.</p>
+    </header>
+
+    <nav class="mode-switch" aria-label="Choose a game mode">
+      <button id="freeDraw" class="mode-button active" type="button" aria-pressed="true">Free draw</button>
+      <button id="challenge" class="mode-button" type="button" aria-pressed="false">Challenge</button>
+    </nav>
+
+    <section id="challengePanel" class="challenge-panel" hidden aria-live="polite">
+      <div class="challenge-topline">
+        <span id="roundLabel">ROUND 1 OF 5</span>
+        <span id="timerText">20 seconds</span>
+      </div>
+      <h2>Draw this!</h2>
+      <p id="challengeWord" class="challenge-word">Get ready</p>
+      <div
+        id="timerTrack"
+        class="timer-track"
+        role="progressbar"
+        aria-label="Time remaining"
+        aria-valuemin="0"
+        aria-valuemax="20"
+        aria-valuenow="20">
+        <div id="timerBar" class="timer-bar"></div>
+      </div>
+      <p id="challengeMessage" class="challenge-message">Get three correct guesses in a row!</p>
+    </section>
+
+    <section class="game-card">
+      <!-- Keep the guess above the drawing pad, especially on phones. -->
+      <section class="guess-area" aria-live="polite">
+        <p class="guess-label">THE AI THINKS...</p>
+        <p id="headline">Draw anything</p>
+      </section>
+
+      <canvas id="pad" width="800" height="800" aria-label="Drawing pad"></canvas>
+
+      <div class="controls drawing-controls">
+        <button id="undo" class="button button-secondary" type="button">↶ Undo</button>
+        <button id="clear" class="button button-secondary" type="button">Clear</button>
+        <button id="skipWord" class="button button-gold" type="button" hidden>Skip word</button>
+      </div>
+
+      <section class="below-pad">
+        <section class="guesses">
+          <h2>Top 3 guesses</h2>
+          <ol id="bars"></ol>
+        </section>
+
+        <section class="preview">
+          <h2>Pixel preview</h2>
+          <canvas id="tiny" width="28" height="28" aria-label="28 by 28 pixel preview"></canvas>
+        </section>
+      </section>
+    </section>
+
+    <section id="resultsPanel" class="results-panel" hidden aria-live="polite">
+      <p class="eyebrow">CHALLENGE COMPLETE</p>
+      <h2>Your doodle score</h2>
+      <p id="finalScore" class="final-score">0 / 5</p>
+      <p id="finalMessage" class="final-message"></p>
+      <div id="roundGallery" class="round-gallery"></div>
+      <button id="playAgain" class="button button-primary" type="button">Play again</button>
+    </section>
+
+    <footer class="site-footer">
+      Trained on The Quick, Draw! Dataset by Google, CC BY 4.0.
+      Built with AI assistance.
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
